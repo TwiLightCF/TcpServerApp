@@ -9,6 +9,7 @@ namespace TcpServerApp
         {
             Console.WriteLine("Hello, World!");
         }
+        MyClass MyClass { get; set; }
     }
 
     class MyTcpPlubgin : PluginBase, ITcpReceivedPlugin
@@ -21,8 +22,16 @@ namespace TcpServerApp
                 if (se != null) { }
                 List<List<string>> strings = new List<List<string>>();
                 strings.Clear();
+                se = "ETs";
             }
             await e.InvokeNext();
+        }
+    }
+    class MyClass
+    {
+        private void SR()
+        {
+            Console.WriteLine("Hello");
         }
     }
 }
